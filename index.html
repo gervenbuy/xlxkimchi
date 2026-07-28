@@ -30,6 +30,13 @@
     .hero-section{background-image:linear-gradient(90deg,rgba(22,55,8,.84) 0%,rgba(35,82,13,.62) 34%,rgba(35,82,13,.10) 58%,rgba(35,82,13,0) 100%),url("https://i.meee.com.tw/dhIjvHi.png");background-size:cover;background-position:center center;background-repeat:no-repeat}
     @media(max-width:1023px){.hero-section{background-position:68% center}.hero-section::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,57,8,.68),rgba(21,57,8,.52));pointer-events:none}.hero-copy{position:relative;z-index:2}}
     .modal-open{overflow:hidden}
+    .section-kicker{letter-spacing:.3em;font-size:.78rem;font-weight:900;color:#6f9823}
+    .glass-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px)}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .faq-item.open .faq-answer{max-height:240px}
+    .faq-item.open .faq-icon{transform:rotate(45deg)}
+    .faq-icon{transition:transform .3s ease}
+    .cart-badge{min-width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
   </style>
 </head>
 <body class="overflow-x-hidden selection:bg-brand-300">
@@ -40,12 +47,12 @@
         <div class="text-white brand-text"><div class="font-serif font-black text-xl tracking-wider">喜連香</div><div class="text-[10px] tracking-[.25em] opacity-80">香氣相連・福運連連</div></div>
       </a>
       <div class="hidden lg:flex items-center gap-9 text-white nav-text">
-        <a class="nav-link" href="#about">品牌故事</a><a class="nav-link" href="#features">美味堅持</a><a class="nav-link" href="#products">泡菜選購</a><a class="nav-link" href="#storage">保存方式</a><a class="nav-link" href="#contact">聯絡訂購</a>
+        <a class="nav-link" href="#about">品牌故事</a><a class="nav-link" href="#features">美味堅持</a><a class="nav-link" href="#products">泡菜選購</a><a class="nav-link" href="#recipes">料理靈感</a><a class="nav-link" href="#faq">常見問題</a><a class="nav-link" href="#contact">聯絡訂購</a><button id="cartBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/40"><span>購物清單</span><span id="cartCount" class="cart-badge bg-chili text-white">0</span></button>
       </div>
       <button id="menuBtn" class="lg:hidden text-white nav-text" aria-label="開啟選單"><span class="text-2xl">☰</span></button>
     </div>
     <div id="mobileMenu" class="hidden lg:hidden mx-4 mt-4 rounded-2xl bg-white shadow-xl p-6 text-center space-y-5">
-      <a class="block mobile-link" href="#about">品牌故事</a><a class="block mobile-link" href="#features">美味堅持</a><a class="block mobile-link" href="#products">泡菜選購</a><a class="block mobile-link" href="#storage">保存方式</a><a class="block mobile-link" href="#contact">聯絡訂購</a>
+      <a class="block mobile-link" href="#about">品牌故事</a><a class="block mobile-link" href="#features">美味堅持</a><a class="block mobile-link" href="#products">泡菜選購</a><a class="block mobile-link" href="#recipes">料理靈感</a><a class="block mobile-link" href="#faq">常見問題</a><a class="block mobile-link" href="#contact">聯絡訂購</a><button id="cartBtnMobile" class="w-full py-3 rounded-full bg-brand-700 text-white">購物清單（<span id="cartCountMobile">0</span>）</button>
     </div>
   </nav>
 
@@ -58,7 +65,7 @@
           <h1 class="text-5xl md:text-7xl font-black leading-tight mb-7">一口爽脆，<br><span class="text-yellow-300">香辣剛剛好。</span></h1>
           <p class="text-lg md:text-xl text-white/85 leading-loose max-w-xl">喜連香以清爽小辣、自然發酵與脆嫩口感，讓泡菜不只是配菜，更是每一餐最開胃的主角。</p>
           <div class="flex flex-wrap gap-3 mt-8"><span class="px-4 py-2 rounded-full bg-white/12 border border-white/25">無色素</span><span class="px-4 py-2 rounded-full bg-white/12 border border-white/25">無人工添加物</span><span class="px-4 py-2 rounded-full bg-white/12 border border-white/25">無防腐劑</span></div>
-          <div class="flex flex-wrap gap-4 mt-10"><a href="#products" class="px-8 py-4 rounded-full bg-chili text-white font-bold shadow-xl hover:-translate-y-1 transition">立即選購</a><a href="#about" class="px-8 py-4 rounded-full border border-white/60 hover:bg-white hover:text-brand-900 transition">認識喜連香</a></div>
+          <div class="flex flex-wrap gap-4 mt-10"><a href="#products" class="px-8 py-4 rounded-full bg-chili text-white font-bold shadow-xl hover:-translate-y-1 transition">立即選購</a><a href="https://lin.ee/qehqc6v" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full border border-white/60 hover:bg-white hover:text-brand-900 transition">加入 LINE 好友</a></div>
         </div>
         <div class="hidden lg:block" aria-hidden="true"></div>
       </div>
@@ -88,19 +95,54 @@
       </div>
     </section>
 
+    <section id="recipes" class="py-24 md:py-32 bg-cream">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center reveal"><p class="section-kicker">SERVING IDEAS</p><h2 class="text-4xl md:text-5xl font-black mt-4">泡菜料理靈感</h2><p class="text-stone-500 mt-4">一罐泡菜，從配菜變成整桌料理的靈魂。</p></div>
+        <div class="grid md:grid-cols-3 gap-7 mt-12">
+          <article class="bg-white rounded-[2rem] overflow-hidden shadow-lg reveal"><div class="aspect-[4/3] bg-gradient-to-br from-yellow-100 to-orange-100 flex items-center justify-center text-7xl">🍚</div><div class="p-7"><h3 class="text-2xl font-black">黃金泡菜炒飯</h3><p class="text-stone-500 mt-3 leading-relaxed">加入蛋、蔥花與隔夜飯，酸香開胃，十分鐘快速上桌。</p></div></article>
+          <article class="bg-white rounded-[2rem] overflow-hidden shadow-lg reveal"><div class="aspect-[4/3] bg-gradient-to-br from-red-100 to-yellow-100 flex items-center justify-center text-7xl">🍲</div><div class="p-7"><h3 class="text-2xl font-black">暖胃泡菜鍋</h3><p class="text-stone-500 mt-3 leading-relaxed">搭配豆腐、菇類與肉片，湯頭自然酸香，冬天特別對味。</p></div></article>
+          <article class="bg-white rounded-[2rem] overflow-hidden shadow-lg reveal"><div class="aspect-[4/3] bg-gradient-to-br from-green-100 to-yellow-100 flex items-center justify-center text-7xl">🥞</div><div class="p-7"><h3 class="text-2xl font-black">香脆泡菜煎餅</h3><p class="text-stone-500 mt-3 leading-relaxed">泡菜切碎拌入麵糊，小火煎至金黃，外脆內嫩。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-brand-900 text-white">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center reveal"><p class="text-yellow-300 tracking-[.3em] text-sm font-bold">CUSTOMER VOICES</p><h2 class="text-4xl md:text-5xl font-black mt-4">大家喜歡的原因</h2></div>
+        <div class="grid md:grid-cols-3 gap-6 mt-12">
+          <blockquote class="glass-card rounded-3xl p-7 reveal"><div class="text-yellow-300">★★★★★</div><p class="mt-5 leading-loose text-white/80">「酸度剛好、不會死鹹，冰箱裡很快就被吃完。」</p><footer class="mt-5 text-sm text-white/50">家庭客戶</footer></blockquote>
+          <blockquote class="glass-card rounded-3xl p-7 reveal"><div class="text-yellow-300">★★★★★</div><p class="mt-5 leading-loose text-white/80">「配粥、配飯或夾饅頭都很搭，口感真的很脆。」</p><footer class="mt-5 text-sm text-white/50">團購客戶</footer></blockquote>
+          <blockquote class="glass-card rounded-3xl p-7 reveal"><div class="text-yellow-300">★★★★★</div><p class="mt-5 leading-loose text-white/80">「小辣很順口，長輩也能接受，回購很方便。」</p><footer class="mt-5 text-sm text-white/50">熟客回饋</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="py-24 md:py-32 bg-white">
+      <div class="max-w-4xl mx-auto px-5 lg:px-8">
+        <div class="text-center reveal"><p class="section-kicker">FAQ</p><h2 class="text-4xl md:text-5xl font-black mt-4">常見問題</h2></div>
+        <div class="mt-12 space-y-4">
+          <div class="faq-item border border-brand-100 rounded-2xl overflow-hidden reveal"><button class="faq-toggle w-full flex justify-between items-center p-6 text-left font-bold text-lg"><span>泡菜收到後要怎麼保存？</span><span class="faq-icon text-2xl">＋</span></button><div class="faq-answer"><p class="px-6 pb-6 text-stone-600 leading-relaxed">請立即冷藏並維持 4°C 以下；取用時使用乾燥、乾淨的餐具，避免污染。</p></div></div>
+          <div class="faq-item border border-brand-100 rounded-2xl overflow-hidden reveal"><button class="faq-toggle w-full flex justify-between items-center p-6 text-left font-bold text-lg"><span>泡菜變酸是壞掉嗎？</span><span class="faq-icon text-2xl">＋</span></button><div class="faq-answer"><p class="px-6 pb-6 text-stone-600 leading-relaxed">泡菜會持續熟成，酸度增加通常是自然發酵現象；若有異味、膨包或外觀異常，請停止食用並聯絡我們。</p></div></div>
+          <div class="faq-item border border-brand-100 rounded-2xl overflow-hidden reveal"><button class="faq-toggle w-full flex justify-between items-center p-6 text-left font-bold text-lg"><span>可以團購或餐飲合作嗎？</span><span class="faq-icon text-2xl">＋</span></button><div class="faq-answer"><p class="px-6 pb-6 text-stone-600 leading-relaxed">可以，歡迎社區團購、公司福委、餐廳及小吃店洽詢數量、規格與配送方式。</p></div></div>
+          <div class="faq-item border border-brand-100 rounded-2xl overflow-hidden reveal"><button class="faq-toggle w-full flex justify-between items-center p-6 text-left font-bold text-lg"><span>如何加入 LINE 官方帳號？</span><span class="faq-icon text-2xl">＋</span></button><div class="faq-answer"><p class="px-6 pb-6 text-stone-600 leading-relaxed">點擊網站右下角綠色 LINE 按鈕，即可前往喜連香 LINE OA 加好友頁面。</p></div></div>
+        </div>
+      </div>
+    </section>
+
     <section id="storage" class="py-24 bg-brand-50">
       <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center"><div class="reveal"><h2 class="text-4xl font-black">冷藏保存，美味更安心</h2><div class="mt-8 space-y-5 text-stone-600 leading-relaxed"><p><b class="text-brand-700">保存方式：</b>冷藏保存 4°C 以下。</p><p><b class="text-brand-700">開封後：</b>請使用乾燥、乾淨的餐具取用，並儘快食用完畢。</p><p><b class="text-brand-700">風味變化：</b>泡菜會持續熟成，酸度增加屬自然發酵現象，可用於炒飯、泡菜鍋或煎餅。</p></div></div><div class="reveal bg-white p-8 rounded-[2rem] shadow-xl"><img src="assets/label-info.png" alt="產品標示資訊" class="w-full rounded-xl"><p class="text-xs text-stone-400 mt-4">實際成分、重量、有效日期與保存條件，請以商品包裝標示為準。</p></div></div>
     </section>
 
     <section id="contact" class="py-24 md:py-32 bg-stone-950 text-white">
       <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14"><div class="reveal"><p class="text-yellow-300 tracking-[.3em] font-bold text-sm">CONTACT & ORDER</p><h2 class="text-4xl md:text-5xl font-black mt-4">團購、零售與合作洽詢</h2><p class="text-white/65 leading-loose mt-6">歡迎餐廳、小吃店、社區團購與一般消費者洽詢。可透過電話或 LINE 詢問最新品項、價格、到貨方式與運費。</p><div class="space-y-5 mt-9 text-white/80"><p>電話｜0921-356888、0989-730188</p><p>地址｜台中市太平區宜昌東路 41 號</p><p>營業資訊｜請先電話聯繫確認</p></div></div>
-        <form id="orderForm" class="reveal bg-white/6 border border-white/10 rounded-[2rem] p-7 md:p-10 space-y-5"><div class="grid md:grid-cols-2 gap-5"><input id="name" required class="w-full p-4 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-brand-300" placeholder="姓名"><input id="phone" required class="w-full p-4 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-brand-300" placeholder="電話"></div><select id="item" class="w-full p-4 rounded-xl bg-stone-900 border border-white/15"></select><input id="qty" type="number" min="1" value="1" class="w-full p-4 rounded-xl bg-white/10 border border-white/15" placeholder="數量"><textarea id="note" rows="4" class="w-full p-4 rounded-xl bg-white/10 border border-white/15" placeholder="取貨方式、地址或其他需求"></textarea><button class="w-full py-4 rounded-xl bg-brand-500 hover:bg-brand-600 font-bold transition">產生訂購訊息</button><p class="text-xs text-white/40">送出後會開啟 LINE；請先在程式中填入您的 LINE OA 加好友網址。</p></form>
+        <form id="orderForm" class="reveal bg-white/6 border border-white/10 rounded-[2rem] p-7 md:p-10 space-y-5"><div class="grid md:grid-cols-2 gap-5"><input id="name" required class="w-full p-4 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-brand-300" placeholder="姓名"><input id="phone" required class="w-full p-4 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-brand-300" placeholder="電話"></div><select id="item" class="w-full p-4 rounded-xl bg-stone-900 border border-white/15"></select><input id="qty" type="number" min="1" value="1" class="w-full p-4 rounded-xl bg-white/10 border border-white/15" placeholder="數量"><textarea id="note" rows="4" class="w-full p-4 rounded-xl bg-white/10 border border-white/15" placeholder="取貨方式、地址或其他需求"></textarea><button class="w-full py-4 rounded-xl bg-brand-500 hover:bg-brand-600 font-bold transition">產生訂購訊息</button><p class="text-xs text-white/40">送出後會先複製訂購訊息，再開啟喜連香 LINE OA 加好友頁面。</p></form>
       </div>
     </section>
   </main>
 
+  <div id="cartDrawer" class="fixed inset-0 z-[90] bg-black/60 hidden"><div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl p-6 overflow-y-auto"><div class="flex justify-between items-center"><h2 class="text-2xl font-black">購物清單</h2><button id="cartClose" class="w-10 h-10 rounded-full bg-stone-100">✕</button></div><div id="cartItems" class="mt-7 space-y-4"></div><div class="mt-8 border-t pt-6"><button id="cartToLine" class="w-full py-4 rounded-xl bg-[#06c755] text-white font-bold">複製清單並加入 LINE 好友</button><button id="cartClear" class="w-full py-3 mt-3 rounded-xl bg-stone-100 text-stone-600">清空清單</button></div></div></div>
   <div id="modal" class="fixed inset-0 z-[80] bg-black/75 hidden items-center justify-center p-5"><div class="bg-white max-w-3xl w-full rounded-[2rem] overflow-hidden relative"><button id="modalClose" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white shadow z-10">✕</button><div id="modalContent"></div></div></div>
-  <a id="lineFloat" href="#contact" class="floating-line" aria-label="LINE 訂購">LINE</a>
+  <a id="lineFloat" href="https://lin.ee/qehqc6v" target="_blank" rel="noopener noreferrer" class="floating-line" aria-label="加入喜連香 LINE 官方帳號好友">LINE</a>
   <footer class="py-8 bg-black text-center text-white/40 text-sm"><p id="copyright"></p></footer>
 
 <script>
@@ -129,7 +171,21 @@ document.getElementById('modalClose').onclick=closeModal;document.getElementById
 function init(rows){products=activeRows(rows);if(!products.length)products=activeRows(fallbackProducts);renderFilters();renderProducts();fillSelect();}
 if(SHEET_CSV_URL){Papa.parse(SHEET_CSV_URL,{download:true,header:true,skipEmptyLines:true,complete:r=>init(r.data),error:()=>init(fallbackProducts)});}else init(fallbackProducts);
 
-document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const msg=`您好，我想訂購喜連香泡菜：%0A姓名：${encodeURIComponent(name.value)}%0A電話：${encodeURIComponent(phone.value)}%0A品項：${encodeURIComponent(item.value)}%0A數量：${encodeURIComponent(qty.value)}%0A備註：${encodeURIComponent(note.value||'無')}`;if(LINE_OA_URL){window.open(`${LINE_OA_URL}?text=${msg}`,'_blank')}else{navigator.clipboard?.writeText(decodeURIComponent(msg.replaceAll('%0A','\n')));alert('訂購內容已整理完成。請先在程式中填入 LINE_OA_URL；目前已嘗試複製文字。')}});
+document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();const text=`您好，我想訂購喜連香泡菜：\n姓名：${name.value}\n電話：${phone.value}\n品項：${item.value}\n數量：${qty.value}\n備註：${note.value||'無'}`;try{await navigator.clipboard.writeText(text);alert('訂購訊息已複製，接著將開啟喜連香 LINE OA。加入好友後直接貼上訊息即可。')}catch(_){alert('即將開啟喜連香 LINE OA，請加入好友後傳送訂購內容。')}window.open(LINE_OA_URL,'_blank','noopener,noreferrer');});
+
+let cart=[];
+function updateCartCount(){const n=cart.reduce((a,x)=>a+x.qty,0);document.getElementById('cartCount').textContent=n;document.getElementById('cartCountMobile').textContent=n;}
+function addToCartByIndex(index,cat){const rows=cat==='全部'?products:products.filter(x=>(x.category||'其他')===cat);addToCart(rows[index]);}
+function addToCartByName(productName){const p=products.find(x=>x.name===productName);if(p)addToCart(p);}
+function addToCart(p){const found=cart.find(x=>x.id===(p.id||p.name));if(found)found.qty++;else cart.push({id:p.id||p.name,name:p.name,qty:1,price:p.price||''});updateCartCount();renderCart();}
+function renderCart(){const el=document.getElementById('cartItems');if(!cart.length){el.innerHTML='<p class="text-stone-500 text-center py-12">購物清單目前是空的。</p>';return;}el.innerHTML=cart.map((x,i)=>`<div class="flex justify-between gap-4 p-4 rounded-2xl bg-brand-50"><div><b>${x.name}</b><p class="text-sm text-stone-500 mt-1">${money(x.price)}</p></div><div class="flex items-center gap-2"><button onclick="changeCart(${i},-1)" class="w-8 h-8 rounded-full bg-white">−</button><span>${x.qty}</span><button onclick="changeCart(${i},1)" class="w-8 h-8 rounded-full bg-white">＋</button></div></div>`).join('');}
+function changeCart(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCartCount();renderCart();}
+function openCart(){document.getElementById('cartDrawer').classList.remove('hidden');renderCart();}
+function closeCart(){document.getElementById('cartDrawer').classList.add('hidden');}
+document.getElementById('cartBtn').onclick=openCart;document.getElementById('cartBtnMobile').onclick=openCart;document.getElementById('cartClose').onclick=closeCart;document.getElementById('cartDrawer').onclick=e=>{if(e.target.id==='cartDrawer')closeCart()};document.getElementById('cartClear').onclick=()=>{cart=[];updateCartCount();renderCart();};
+document.getElementById('cartToLine').onclick=async()=>{if(!cart.length){alert('請先加入商品到購物清單。');return;}const text='您好，我想詢問以下喜連香商品：\n'+cart.map(x=>`・${x.name} × ${x.qty}`).join('\n');try{await navigator.clipboard.writeText(text);alert('購物清單已複製，接著將開啟喜連香 LINE OA。')}catch(_){}window.open(LINE_OA_URL,'_blank','noopener,noreferrer');};
+document.querySelectorAll('.faq-toggle').forEach(btn=>btn.onclick=()=>btn.closest('.faq-item').classList.toggle('open'));
+
 const nav=document.getElementById('navbar');window.addEventListener('scroll',()=>{const s=scrollY>30;nav.classList.toggle('bg-white/95',s);nav.classList.toggle('shadow-lg',s);document.querySelectorAll('.nav-text,.brand-text').forEach(x=>{x.classList.toggle('text-white',!s);x.classList.toggle('text-stone-800',s)})});
 menuBtn.onclick=()=>mobileMenu.classList.toggle('hidden');document.querySelectorAll('.mobile-link').forEach(x=>x.onclick=()=>mobileMenu.classList.add('hidden'));
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('active')),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
