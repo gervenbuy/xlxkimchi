@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#76a82b">
   <meta property="og:title" content="喜連香泡菜">
   <meta property="og:description" content="香氣相連・福運連連｜台灣製造的爽脆韓式泡菜。">
-  <meta property="og:image" content="assets/hero-product.png">
+  <meta property="og:image" content="https://i.meee.com.tw/dhIjvHi.png">
   <link rel="icon" href="https://i.meee.com.tw/X9CvFxg.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +27,8 @@
     .product-card{transition:.35s ease;box-shadow:0 12px 38px rgba(60,70,25,.08)}.product-card:hover{transform:translateY(-7px);box-shadow:0 22px 55px rgba(60,70,25,.16)}
     .floating-line{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:999px;background:#06c755;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 16px 38px rgba(0,0,0,.25)}
     .hero-image{filter:drop-shadow(0 30px 40px rgba(66,45,21,.28));transition:transform .5s ease}.hero-image:hover{transform:translateY(-8px) rotate(1deg)}
+    .hero-section{background-image:linear-gradient(90deg,rgba(22,55,8,.84) 0%,rgba(35,82,13,.62) 34%,rgba(35,82,13,.10) 58%,rgba(35,82,13,0) 100%),url("https://i.meee.com.tw/dhIjvHi.png");background-size:cover;background-position:center center;background-repeat:no-repeat}
+    @media(max-width:1023px){.hero-section{background-position:68% center}.hero-section::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,57,8,.68),rgba(21,57,8,.52));pointer-events:none}.hero-copy{position:relative;z-index:2}}
     .modal-open{overflow:hidden}
   </style>
 </head>
@@ -48,17 +50,17 @@
   </nav>
 
   <main>
-    <section id="home" class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 pt-28">
-      <div class="absolute inset-0 grain opacity-70"></div><div class="absolute -top-40 -right-36 w-[520px] h-[520px] rounded-full bg-yellow-300/20 blur-3xl"></div>
+    <section id="home" class="hero-section relative min-h-screen flex items-center overflow-hidden pt-28">
+      <div class="absolute inset-0 grain opacity-35"></div>
       <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 grid lg:grid-cols-2 gap-12 items-center relative z-10">
-        <div class="text-white reveal active">
+        <div class="hero-copy text-white reveal active">
           <p class="text-yellow-200 tracking-[.35em] text-sm font-bold mb-5">TAIWAN MADE · KOREAN STYLE KIMCHI</p>
           <h1 class="text-5xl md:text-7xl font-black leading-tight mb-7">一口爽脆，<br><span class="text-yellow-300">香辣剛剛好。</span></h1>
           <p class="text-lg md:text-xl text-white/85 leading-loose max-w-xl">喜連香以清爽小辣、自然發酵與脆嫩口感，讓泡菜不只是配菜，更是每一餐最開胃的主角。</p>
           <div class="flex flex-wrap gap-3 mt-8"><span class="px-4 py-2 rounded-full bg-white/12 border border-white/25">無色素</span><span class="px-4 py-2 rounded-full bg-white/12 border border-white/25">無人工添加物</span><span class="px-4 py-2 rounded-full bg-white/12 border border-white/25">無防腐劑</span></div>
           <div class="flex flex-wrap gap-4 mt-10"><a href="#products" class="px-8 py-4 rounded-full bg-chili text-white font-bold shadow-xl hover:-translate-y-1 transition">立即選購</a><a href="#about" class="px-8 py-4 rounded-full border border-white/60 hover:bg-white hover:text-brand-900 transition">認識喜連香</a></div>
         </div>
-        <div class="reveal active"><img src="assets/hero-product.png" alt="喜連香泡菜商品" class="hero-image w-full max-w-[620px] mx-auto rounded-[2rem]"></div>
+        <div class="hidden lg:block" aria-hidden="true"></div>
       </div>
     </section>
 
