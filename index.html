@@ -92,7 +92,7 @@
     </section>
 
     <section id="products" class="py-24 md:py-32 bg-white">
-      <div class="max-w-7xl mx-auto px-5 lg:px-8"><div class="text-center reveal"><p class="text-brand-600 font-bold tracking-[.3em] text-sm">SHOP KIMCHI</p><h2 class="text-4xl md:text-5xl font-black mt-4">泡菜選購</h2><p class="text-stone-500 mt-4">商品由 Google Sheet 自動同步，上架新品不用改程式。</p></div>
+      <div class="max-w-7xl mx-auto px-5 lg:px-8"><div class="text-center reveal"><p class="text-brand-600 font-bold tracking-[.3em] text-sm">SHOP KIMCHI</p><h2 class="text-4xl md:text-5xl font-black mt-4">泡菜選購</h2></div>
         <div id="filters" class="flex flex-wrap justify-center gap-3 mt-10"></div><div id="productStatus" class="text-center text-stone-500 mt-8"></div><div id="productGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10"></div>
       </div>
     </section>
@@ -126,7 +126,7 @@
           <div class="faq-item border border-brand-100 rounded-2xl overflow-hidden reveal"><button class="faq-toggle w-full flex justify-between items-center p-6 text-left font-bold text-lg"><span>泡菜收到後要怎麼保存？</span><span class="faq-icon text-2xl">＋</span></button><div class="faq-answer"><p class="px-6 pb-6 text-stone-600 leading-relaxed">請立即冷藏並維持 4°C 以下；取用時使用乾燥、乾淨的餐具，避免污染。</p></div></div>
           <div class="faq-item border border-brand-100 rounded-2xl overflow-hidden reveal"><button class="faq-toggle w-full flex justify-between items-center p-6 text-left font-bold text-lg"><span>泡菜變酸是壞掉嗎？</span><span class="faq-icon text-2xl">＋</span></button><div class="faq-answer"><p class="px-6 pb-6 text-stone-600 leading-relaxed">泡菜會持續熟成，酸度增加通常是自然發酵現象；若有異味、膨包或外觀異常，請停止食用並聯絡我們。</p></div></div>
           <div class="faq-item border border-brand-100 rounded-2xl overflow-hidden reveal"><button class="faq-toggle w-full flex justify-between items-center p-6 text-left font-bold text-lg"><span>可以團購或餐飲合作嗎？</span><span class="faq-icon text-2xl">＋</span></button><div class="faq-answer"><p class="px-6 pb-6 text-stone-600 leading-relaxed">可以，歡迎社區團購、公司福委、餐廳及小吃店洽詢數量、規格與配送方式。</p></div></div>
-          <div class="faq-item border border-brand-100 rounded-2xl overflow-hidden reveal"><button class="faq-toggle w-full flex justify-between items-center p-6 text-left font-bold text-lg"><span>如何加入 LINE 官方帳號？</span><span class="faq-icon text-2xl">＋</span></button><div class="faq-answer"><p class="px-6 pb-6 text-stone-600 leading-relaxed">點擊網站右下角綠色 LINE 按鈕，即可前往喜連香 LINE OA 加好友頁面。</p></div></div>
+          <div class="faq-item border border-brand-100 rounded-2xl overflow-hidden reveal"><button class="faq-toggle w-full flex justify-between items-center p-6 text-left font-bold text-lg"><span>如何加入 LINE 官方帳號？</span><span class="faq-icon text-2xl">＋</span></button><div class="faq-answer"><p class="px-6 pb-6 text-stone-600 leading-relaxed">點擊網站右下角綠色 LINE 按鈕，即可前往喜連香 LINE 官方帳號的加好友頁面。</p></div></div>
         </div>
       </div>
     </section>
@@ -137,7 +137,7 @@
 
     <section id="contact" class="py-24 md:py-32 bg-stone-950 text-white">
       <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14"><div class="reveal"><p class="text-yellow-300 tracking-[.3em] font-bold text-sm">CONTACT & ORDER</p><h2 class="text-4xl md:text-5xl font-black mt-4">團購、零售與合作洽詢</h2><p class="text-white/65 leading-loose mt-6">歡迎餐廳、小吃店、社區團購與一般消費者洽詢。可透過電話或 LINE 詢問最新品項、價格、到貨方式與運費。</p><div class="space-y-5 mt-9 text-white/80"><p>電話｜0921-356888、0989-730188</p><p>地址｜台中市太平區宜昌東路 41 號</p><p>營業資訊｜請先電話聯繫確認</p></div></div>
-        <form id="orderForm" class="reveal bg-white/6 border border-white/10 rounded-[2rem] p-7 md:p-10 space-y-5"><div class="grid md:grid-cols-2 gap-5"><input id="name" required class="w-full p-4 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-brand-300" placeholder="姓名"><input id="phone" required class="w-full p-4 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-brand-300" placeholder="電話"></div><label class="block" for="item">商品品項</label><select id="item" class="variant-select variant-select-dark w-full p-4 rounded-xl bg-stone-900 border border-white/15"></select><div id="orderVariants" class="hidden grid md:grid-cols-2 gap-4"><div id="orderOption1Wrap"><label id="orderOption1Label" class="block mb-2" for="orderOption1"></label><select id="orderOption1" class="variant-select variant-select-dark w-full p-4 rounded-xl bg-stone-900 border border-white/15"></select></div><div id="orderOption2Wrap"><label id="orderOption2Label" class="block mb-2" for="orderOption2"></label><select id="orderOption2" class="variant-select variant-select-dark w-full p-4 rounded-xl bg-stone-900 border border-white/15"></select></div></div><label class="block" for="qty">數量</label><input id="qty" type="number" min="1" step="1" value="1" class="w-full p-4 rounded-xl bg-white/10 border border-white/15" placeholder="數量"><p id="orderPrice" class="font-bold text-brand-300" aria-live="polite"></p><textarea id="note" rows="4" class="w-full p-4 rounded-xl bg-white/10 border border-white/15" placeholder="取貨方式、地址或其他需求"></textarea><button class="w-full py-4 rounded-xl bg-brand-500 hover:bg-brand-600 font-bold transition">產生訂購訊息</button><p class="text-xs text-white/40">送出後會先複製訂購訊息，再開啟喜連香 LINE OA 加好友頁面。</p></form>
+        <form id="orderForm" class="reveal bg-white/6 border border-white/10 rounded-[2rem] p-7 md:p-10 space-y-5"><div class="grid md:grid-cols-2 gap-5"><input id="name" required class="w-full p-4 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-brand-300" placeholder="姓名"><input id="phone" required class="w-full p-4 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-brand-300" placeholder="電話"></div><label class="block" for="item">商品品項</label><select id="item" class="variant-select variant-select-dark w-full p-4 rounded-xl bg-stone-900 border border-white/15"></select><div id="orderVariants" class="hidden grid md:grid-cols-2 gap-4"><div id="orderOption1Wrap"><label id="orderOption1Label" class="block mb-2" for="orderOption1"></label><select id="orderOption1" class="variant-select variant-select-dark w-full p-4 rounded-xl bg-stone-900 border border-white/15"></select></div><div id="orderOption2Wrap"><label id="orderOption2Label" class="block mb-2" for="orderOption2"></label><select id="orderOption2" class="variant-select variant-select-dark w-full p-4 rounded-xl bg-stone-900 border border-white/15"></select></div></div><label class="block" for="qty">數量</label><input id="qty" type="number" min="1" step="1" value="1" class="w-full p-4 rounded-xl bg-white/10 border border-white/15" placeholder="數量"><p id="orderPrice" class="font-bold text-brand-300" aria-live="polite"></p><textarea id="note" rows="4" class="w-full p-4 rounded-xl bg-white/10 border border-white/15" placeholder="取貨方式、地址或其他需求"></textarea><button disabled class="w-full py-4 rounded-xl bg-brand-500 hover:bg-brand-600 disabled:opacity-50 disabled:cursor-not-allowed font-bold transition">產生訂購訊息</button><p class="text-xs text-white/40">送出後會先複製訂購訊息，再開啟喜連香 LINE 官方帳號的加好友頁面。</p></form>
       </div>
     </section>
   </main>
@@ -152,13 +152,8 @@
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1wzUiI7KhLY123IOvqo6EgBcWMXOuYHhd6i_ntpti9A4/export?format=csv&gid=0"; // Google Sheet 商品資料 CSV
 // 可選欄位：option1_name / option1_values / option2_name / option2_values / option2_prices。
 // 多個選項與價格用 | 分隔；option2_prices 的順序對應 option2_values，未填價格時沿用 price。
-const LINE_OA_URL = "https://lin.ee/qehqc6v";   // 喜連香 LINE OA 加好友連結
+const LINE_OA_URL = "https://lin.ee/qehqc6v";   // 喜連香 LINE 官方帳號的加好友連結
 
-const fallbackProducts = [
- {id:'K001',active:'TRUE',category:'經典泡菜',name:'韓式泡菜',subtitle:'小辣嚴選・爽脆多汁',price:'160',original_price:'',unit:'罐',image:'assets/hero-product.png',badge:'人氣推薦',description:'爽脆多汁，配飯、配麵、火鍋都對味。',ingredients:'請依實際包裝標示',weight:'600g',spicy:'小辣',stock:'現貨',order_url:'',option1_name:'辣度',option1_values:'小辣|大辣',option2_name:'容量',option2_values:'600g|1150g',option2_prices:'160|270'},
- {id:'K002',active:'TRUE',category:'家庭分享',name:'喜連香家庭分享組',subtitle:'日常餐桌一次備齊',price:'',original_price:'',unit:'組',image:'assets/hero-product.png',badge:'團購推薦',description:'適合家庭、辦公室與社區團購，實際組合內容請洽詢。',ingredients:'請依實際包裝標示',weight:'依組合',spicy:'小辣',stock:'預購',order_url:''},
- {id:'K003',active:'TRUE',category:'餐飲合作',name:'餐飲業務包',subtitle:'餐廳、小吃店合作洽詢',price:'',original_price:'',unit:'批',image:'assets/hero-product.png',badge:'業務用',description:'提供餐飲通路、店家與活動用量洽談。',ingredients:'請依實際包裝標示',weight:'客製',spicy:'小辣',stock:'洽詢',order_url:''}
-];
 let products = [];
 let modalProduct = null;
 let cart = [];
@@ -289,12 +284,21 @@ orderOption2.addEventListener('change', updateOrderPrice);
 qtyEl.addEventListener('input', updateOrderPrice);
 function init(rows) {
   products = activeRows(rows);
-  if (!products.length) products = activeRows(fallbackProducts);
+  const canOrder = products.length > 0;
+  itemSelect.disabled = !canOrder;
+  document.querySelector('#orderForm button').disabled = !canOrder;
+  if (!canOrder) {
+    filters.innerHTML = '';
+    grid.innerHTML = '';
+    itemSelect.innerHTML = '<option value="">目前無法選購</option>';
+    statusEl.textContent = '商品資訊暫時無法載入，請透過 LINE 詢問最新品項與價格。';
+    return;
+  }
   renderFilters(); renderProducts(); fillSelect();
 }
-if (SHEET_CSV_URL) {
-  Papa.parse(SHEET_CSV_URL, {download:true, header:true, skipEmptyLines:true, complete:r => init(r.data), error:() => init(fallbackProducts)});
-} else init(fallbackProducts);
+if (SHEET_CSV_URL && typeof Papa !== 'undefined') {
+  Papa.parse(SHEET_CSV_URL, {download:true, header:true, skipEmptyLines:true, complete:r => init(r.data || []), error:() => init([])});
+} else init([]);
 
 document.getElementById('orderForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -302,7 +306,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
   const selected = orderSelection();
   const quantity = Math.max(1, parseInt(qtyEl.value, 10) || 1);
   const text = `您好，我想訂購喜連香泡菜：\n姓名：${document.getElementById('name').value}\n電話：${document.getElementById('phone').value}\n品項：${p.name}${selected.labels.length ? `\n${selected.labels.join('\n')}` : ''}\n數量：${quantity}\n單價：${money(selected.price)}\n${selected.unitPrice === null ? '金額：請洽詢' : `金額：NT$ ${selected.unitPrice * quantity}`}\n備註：${document.getElementById('note').value || '無'}`;
-  try { await navigator.clipboard.writeText(text); alert('訂購訊息已複製，接著將開啟喜連香 LINE OA。加入好友後直接貼上訊息即可。'); }
+  try { await navigator.clipboard.writeText(text); alert('訂購訊息已複製，接著將開啟喜連香 LINE 官方帳號。加入好友後直接貼上訊息即可。'); }
   catch (_) { alert(`請複製以下訂購訊息，再到 LINE 官方帳號貼上：\n\n${text}`); }
   window.open(LINE_OA_URL, '_blank', 'noopener,noreferrer');
 });
@@ -341,7 +345,7 @@ document.getElementById('cartToLine').onclick = async () => {
   const lines = cart.map(x => `・${x.name}${x.labels.length ? `（${x.labels.join('、')}）` : ''} × ${x.qty}｜${x.unitPrice === null ? '價格請洽詢' : `NT$ ${x.unitPrice}／件，小計 NT$ ${x.unitPrice * x.qty}`}`);
   const total = cart.every(x => x.unitPrice !== null) ? `總計：NT$ ${cart.reduce((sum, x) => sum + x.unitPrice * x.qty, 0)}` : '部分商品價格請洽詢';
   const text = `您好，我想詢問以下喜連香商品：\n${lines.join('\n')}\n${total}`;
-  try { await navigator.clipboard.writeText(text); alert('購物清單已複製，接著將開啟喜連香 LINE OA。'); }
+  try { await navigator.clipboard.writeText(text); alert('購物清單已複製，接著將開啟喜連香 LINE 官方帳號。'); }
   catch (_) { alert(`請複製以下清單，再到 LINE 官方帳號貼上：\n\n${text}`); }
   window.open(LINE_OA_URL, '_blank', 'noopener,noreferrer');
 };
